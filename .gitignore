@@ -1,0 +1,52 @@
+# Entornos virtuales
+backend/venv/
+frontend/node_modules/
+
+# Variables de entorno (contienen API keys y contraseñas)
+backend/.env
+*.env
+
+# Backups de base de datos
+backups/
+
+# Archivos temporales de análisis
+/tmp/email_uploads/
+
+# Archivos compilados Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Build del frontend
+frontend/dist/
+frontend/.vite/
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de test generados
+test_layouts.pptx
+test_*.pptx
+test_*.pdf
+
+# Backup del template
+backend/app/assets/*.bak
+backend/core.*
+backend/*.core
+
+# Archivos de configuracion Claude (sesion local)
+.claude/
+backend/app/assets/.~lock.*

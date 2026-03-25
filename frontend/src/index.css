@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: #080b14;
+  color: #e0e8f5;
+}
+
+/* Cyber dot-grid background */
+.cyber-grid {
+  background-image: radial-gradient(circle, rgba(77, 179, 255, 0.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Scan beam animation */
+@keyframes scanbeam {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(2000%); opacity: 0; }
+}
+.scan-beam {
+  position: relative;
+  overflow: hidden;
+}
+.scan-beam::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 212, 200, 0.6) 50%, transparent 100%);
+  animation: scanbeam 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Pulse dot for PROCESSING status */
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+.pulse-dot {
+  animation: status-pulse 1.4s ease-in-out infinite;
+}
+
+/* Glow pulse for CRITICAL threat */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(255, 69, 69, 0.4); }
+  50%       { box-shadow: 0 0 14px rgba(255, 69, 69, 0.8); }
+}
+.glow-critical {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Tab underline animation */
+.tab-active-line {
+  position: relative;
+}
+.tab-active-line::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #00d4c8;
+  border-radius: 1px 1px 0 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: #080b14; }
+::-webkit-scrollbar-thumb  { background: #1e2d42; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #2e4562; }
